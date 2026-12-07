@@ -1,3 +1,4 @@
+[phishguard_readme.md](https://github.com/user-attachments/files/35995092/phishguard_readme.md)
 # PhishGuard
 
 A phishing email detector built for my CN6000 Final Year Project (BSc Computer Science). It uses a Streamlit web interface backed by a TF-IDF + Support Vector Machine (`LinearSVC`) classifier alongside a rule-based URL checker to catch suspicious links even when the email text looks clean.
@@ -18,39 +19,35 @@ A phishing email detector built for my CN6000 Final Year Project (BSc Computer S
 * `requirements.txt` – Python dependencies needed to run the project
 * `svm_model.pkl` – Saved `LinearSVC` model (needed to run the app and validation script)
 * `tfidf_vectorizer.pkl` – Saved `TfidfVectorizer` (needed to run the app and validation script)
+* `README.md` – Project overview, setup instructions, model results, and limitations
 
 ## Setup & running locally
 
 1. Install the required packages:
-```bash
-pip install -r requirements.txt
-
-```
-
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 2. Make sure `svm_model.pkl` and `tfidf_vectorizer.pkl` are in the same folder as `app.py` and `validate.py`. (If you need to regenerate them, run the training pipeline in `phishing_detection_combined.ipynb` with `CEAS_08.csv` and `Phishing_Email.csv` and export both objects with `joblib.dump`.)
+
 3. Start the app:
-```bash
-streamlit run app.py
-
-```
-
+   ```bash
+   streamlit run app.py
+   ```
 
 4. Paste an email subject and/or body into the UI and click **Analyse Email**.
+
 5. Optional—run the validation script:
-```bash
-python validate.py
-
-```
-
-
+   ```bash
+   python validate.py
+   ```
 
 ## Model results
 
 Evaluated on an 80/20 stratified split (56,478 emails total, TF-IDF with 10,000 max features and 1–2 n-grams):
 
 | Model | Accuracy | Precision | Recall | F1-Score |
-| --- | --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- | :--- |
 | **LinearSVC (Combined)** | 99.02% | 98.96% | 99.08% | 99.02% |
 | **Logistic Regression (Combined)** | 98.72% | 98.65% | 98.78% | 98.72% |
 | **LinearSVC (CEAS_08 only)** | 99.71% | 99.70% | 99.77% | 99.74% |
