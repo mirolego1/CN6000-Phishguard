@@ -63,7 +63,3 @@ Evaluated on an 80/20 stratified split (56,478 emails total, TF-IDF with 10,000 
 * **Basic URL rules:** The URL checker only looks at surface-level string patterns (TLDs, keywords, length, IP hosts). It doesn't follow redirects, inspect webpage content, check domain age/WHOIS records, or query live threat-intelligence feeds.
 * **No email header/attachment inspection:** The app only reads pasted subject and body text—it doesn't verify SPF/DKIM/DMARC records, sender spoofing, HTML obfuscation, or malicious attachments.
 * **Uncalibrated confidence scores:** Confidence percentages are mapped using a basic sigmoid over `LinearSVC`'s raw `decision_function` rather than calibrated probabilities.
-
----
-
-Note that `CEAS_08.csv` and `Phishing_Email.csv` are not listed in the screenshot (likely kept local or excluded due to dataset size), so `validate.py` and `phishing_detection_combined.ipynb` will need those CSV files present locally if run against raw data. If there are any other files you plan to upload next, share their names and I will add them.
